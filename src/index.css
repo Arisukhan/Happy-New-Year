@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 100% 99%;
+    --foreground: 0 0% 23%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 23%;
+
+    --primary: 258 44% 91%;
+    --primary-foreground: 0 0% 23%;
+
+    --secondary: 48 100% 87%;
+    --secondary-foreground: 0 0% 23%;
+
+    --muted: 45 50% 96%;
+    --muted-foreground: 0 0% 42%;
+
+    --accent: 258 44% 91%;
+    --accent-foreground: 0 0% 23%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 23%;
+
+    --border: 45 20% 90%;
+    --input: 45 20% 94%;
+    --ring: 258 44% 91%;
+
+    --radius: 1.25rem;
+
+    /* Custom design tokens - soft and warm */
+    --glow-primary: 258 44% 91%;
+    --glow-secondary: 48 100% 87%;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 45 20% 90%;
+
+    /* Gradients - soft */
+    --gradient-glow: radial-gradient(ellipse at center, hsl(258 44% 91% / 0.1) 0%, transparent 70%);
+    --gradient-card: linear-gradient(135deg, hsl(45 100% 99% / 0.85) 0%, hsl(258 44% 91% / 0.85) 50%, hsl(48 100% 87% / 0.85) 100%);
+    --gradient-progress: linear-gradient(90deg, hsl(258 44% 91%) 0%, hsl(48 100% 87%) 50%, hsl(45 100% 99%) 100%);
+
+    /* Shadows - very soft */
+    --shadow-glow: 0 0 20px hsl(258 44% 91% / 0.2);
+    --shadow-card: 0 10px 30px rgba(0,0,0,0.05);
+    --shadow-text: 0 0 10px hsl(258 44% 91% / 0.3);
+
+    /* Fonts */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 230 36% 11%;
+    --foreground: 0 0% 100%;
+    --card: 230 25% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 230 25% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 220 90% 63%;
+    --primary-foreground: 230 36% 11%;
+    --secondary: 248 100% 78%;
+    --secondary-foreground: 230 36% 11%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 239 90% 87%;
+    --accent: 248 100% 78%;
+    --accent-foreground: 230 36% 11%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 220 90% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #FFFCF7 0%, #E8DFF5 50%, #FFF1C1 100%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background: linear-gradient(135deg, #121826 0%, #1B1F3B 50%, #2A235F 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-3xl;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(77, 124, 254, 0.2);
+  }
+
+  .glow-text {
+    text-shadow: var(--shadow-text);
+  }
+
+  .glow-box {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .progress-glow {
+    background: var(--gradient-progress);
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.5), 0 0 40px hsl(var(--glow-primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 1.5s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 2s ease-out forwards;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 4s ease-in-out infinite;
+  }
+
+  .animate-progress {
+    animation: progressFill 10s ease-in-out forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.3);
+  }
+  to {
+    box-shadow: 0 0 40px hsl(var(--glow-primary) / 0.5), 0 0 60px hsl(var(--glow-primary) / 0.2);
+  }
+}
+
+@keyframes progressFill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
